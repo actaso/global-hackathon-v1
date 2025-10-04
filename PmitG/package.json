@@ -1,0 +1,19 @@
+{
+  "name": "puddingmitgabel-website",
+  "version": "1.0.0",
+  "description": "Full stack website for PuddingmitGabel",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "cd server && npm run dev",
+    "dev:client": "cd client && npm run dev",
+    "build": "cd client && npm run build",
+    "start": "cd server && npm start",
+    "install:all": "npm install && cd server && npm install && cd ../client && npm install"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "keywords": ["puddingmitgabel", "fullstack", "website"],
+  "author": "ACTA Hackathon Team",
+  "license": "MIT"
+}
