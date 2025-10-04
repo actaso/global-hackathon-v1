@@ -15,7 +15,16 @@
 
 .message-text-box-section{
     position: fixed;
-    bottom: 120px;
+    bottom: 60px;
     width: 100%;
+}
+
+.message-container {
+  margin-top: 40px;
+  display: flex;
+  width: 70vw;
+  justify-content: center;     
+  padding: 10px;
+  
 }
 
