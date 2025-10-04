@@ -1,0 +1,509 @@
+.ground-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.ground-background {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.sky-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 62%;
+  background: linear-gradient(to bottom, 
+    #fef3f9 0%,
+    #ffe4f8 20%,
+    #e0f2fe 60%,
+    #ddd6fe 90%,
+    rgba(221, 214, 254, 0.9) 100%
+  );
+}
+
+/* Near hills - darkest, at the top of the border */
+.horizon-layer-near {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 130px;
+  background: linear-gradient(to bottom, 
+    rgba(52, 211, 153, 0) 0%,
+    rgba(16, 185, 129, 0.3) 30%,
+    rgba(5, 150, 105, 0.55) 60%,
+    rgba(5, 150, 105, 0.75) 80%,
+    #059669 100%
+  );
+  clip-path: path('M 0,62 Q 90,42 180,57 Q 270,72 360,47 Q 450,32 540,50 Q 630,65 720,45 Q 810,60 900,75 Q 990,90 1080,68 Q 1170,53 1260,68 Q 1350,83 1440,63 Q 1530,48 1620,65 Q 1710,80 1800,60 Q 1890,45 1980,58 L 2000,300 L 0,300 Z');
+  z-index: 4;
+  filter: blur(0.5px);
+  pointer-events: none;
+}
+
+/* Middle hills - third layer */
+.horizon-layer-mid {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 165px;
+  background: linear-gradient(to bottom, 
+    rgba(167, 243, 208, 0) 0%,
+    rgba(134, 239, 172, 0.28) 25%,
+    rgba(110, 231, 183, 0.5) 50%,
+    rgba(52, 211, 153, 0.75) 75%,
+    #34d399 100%
+  );
+  clip-path: path('M 0,82 Q 100,58 200,73 Q 300,88 400,63 Q 500,48 600,68 Q 700,83 800,58 Q 900,73 1000,88 Q 1100,103 1200,78 Q 1300,63 1400,80 Q 1500,95 1600,75 Q 1700,60 1800,78 Q 1900,93 2000,73 L 2000,300 L 0,300 Z');
+  z-index: 3;
+  filter: blur(1px);
+  pointer-events: none;
+}
+
+/* Distant hills - second layer */
+.horizon-layer-distant {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 210px;
+  background: linear-gradient(to bottom, 
+    rgba(134, 239, 172, 0) 0%,
+    rgba(110, 231, 183, 0.18) 20%,
+    rgba(52, 211, 153, 0.35) 45%,
+    rgba(16, 185, 129, 0.55) 70%,
+    rgba(16, 185, 129, 0.75) 85%,
+    #10b981 100%
+  );
+  clip-path: path('M 0,115 Q 110,85 220,100 Q 330,115 440,95 Q 550,75 660,92 Q 770,107 880,85 Q 990,70 1100,88 Q 1210,103 1320,78 Q 1430,93 1540,108 Q 1650,123 1760,100 Q 1870,85 1980,98 L 2000,300 L 0,300 Z');
+  z-index: 2;
+  filter: blur(1.5px);
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+/* Far hills - lightest, furthest back */
+.horizon-layer-far {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 250px;
+  background: linear-gradient(to bottom, 
+    rgba(165, 180, 252, 0) 0%,
+    rgba(147, 197, 253, 0.08) 15%,
+    rgba(134, 239, 172, 0.15) 35%,
+    rgba(110, 231, 183, 0.28) 55%,
+    rgba(52, 211, 153, 0.42) 75%,
+    rgba(16, 185, 129, 0.55) 90%,
+    #0d9488 100%
+  );
+  clip-path: path('M 0,145 Q 90,115 180,130 Q 270,145 360,125 Q 450,110 540,128 Q 630,143 720,120 Q 810,105 900,122 Q 990,138 1080,115 Q 1170,100 1260,118 Q 1350,133 1440,110 Q 1530,125 1620,140 Q 1710,155 1800,135 Q 1890,120 1980,132 L 2000,300 L 0,300 Z');
+  z-index: 1;
+  filter: blur(2px);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.grass-layer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 40%;
+  background: linear-gradient(to bottom,
+    #8ee0c2 0%,
+    #10b981 30%,
+    #055a3f 70%,
+    #03412f 100%
+  );
+  box-shadow: inset 0 20px 40px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+  clip-path: path('M 0,15 Q 40,10 80,13 Q 120,16 160,11 Q 200,8 240,12 Q 280,15 320,10 Q 360,7 400,11 Q 440,14 480,9 Q 520,12 560,15 Q 600,18 640,13 Q 680,10 720,14 Q 760,17 800,12 Q 840,9 880,13 Q 920,16 960,11 Q 1000,8 1040,12 Q 1080,15 1120,10 Q 1160,7 1200,11 Q 1240,14 1280,9 Q 1320,12 1360,15 Q 1400,18 1440,13 Q 1480,10 1520,14 Q 1560,17 1600,12 Q 1640,9 1680,13 Q 1720,16 1760,11 Q 1800,8 1840,12 Q 1880,15 1920,10 Q 1960,13 2000,15 L 2000,1000 L 0,1000 Z');
+  z-index: 7;
+}
+
+
+/* Visible grass blades layer */
+.grass-layer::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100px;
+  background-image: 
+    /* Layer 1: Taller grass blades */
+    radial-gradient(ellipse 3px 45px at 2% 100%, rgba(5, 150, 105, 0.7) 0%, transparent 100%),
+    radial-gradient(ellipse 3px 52px at 6% 100%, rgba(16, 185, 129, 0.65) 0%, transparent 100%),
+    radial-gradient(ellipse 3px 48px at 11% 100%, rgba(5, 150, 105, 0.7) 0%, transparent 100%),
+    radial-gradient(ellipse 3px 55px at 16% 100%, rgba(4, 120, 87, 0.75) 0%, transparent 100%),
+    radial-gradient(ellipse 3px 50px at 21% 100%, rgba(16, 185, 129, 0.68) 0%, transparent 100%),
+    radial-gradient(ellipse 3px 46px at 26% 100%, rgba(5, 150, 105, 0.7) 0%, transparent 100%),
+    radial-gradient(ellipse 3px 53px at 31% 100%, rgba(4, 120, 87, 0.72) 0%, transparent 100%),
+    radial-gradient(ellipse 3px 49px at 37% 100%, rgba(16, 185, 129, 0.66) 0%, transparent 100%),
+    radial-gradient(ellipse 3px 51px at 42% 100%, rgba(5, 150, 105, 0.7) 0%, transparent 100%),
+    radial-gradient(ellipse 3px 47px at 48% 100%, rgba(120, 4, 4, 0.74) 0%, transparent 100%),
+    radial-gradient(ellipse 3px 54px at 53% 100%, rgba(16, 185, 129, 0.67) 0%, transparent 100%),
+    radial-gradient(ellipse 3px 50px at 59% 100%, rgba(5, 150, 105, 0.7) 0%, transparent 100%),
+    radial-gradient(ellipse 3px 46px at 64% 100%, rgba(4, 120, 87, 0.73) 0%, transparent 100%),
+    radial-gradient(ellipse 3px 52px at 70% 100%, rgba(16, 185, 129, 0.65) 0%, transparent 100%),
+    radial-gradient(ellipse 3px 48px at 75% 100%, rgba(2, 37, 26, 0.7) 0%, transparent 100%),
+    radial-gradient(ellipse 3px 51px at 81% 100%, rgba(4, 120, 87, 0.72) 0%, transparent 100%),
+    radial-gradient(ellipse 3px 49px at 86% 100%, rgba(16, 185, 129, 0.68) 0%, transparent 100%),
+    radial-gradient(ellipse 3px 53px at 92% 100%, rgba(5, 150, 105, 0.7) 0%, transparent 100%),
+    radial-gradient(ellipse 3px 47px at 97% 100%, rgba(4, 120, 87, 0.74) 0%, transparent 100%);
+  background-repeat: repeat-x;
+  background-size: 100% 100%;
+  opacity: 0.7;
+  animation: grassSway 4s ease-in-out infinite;
+}
+
+@keyframes grassWave {
+  0%, 100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+@keyframes grassSway {
+  0%, 100% {
+    transform: skewX(0deg) translateY(0);
+  }
+  25% {
+    transform: skewX(0.5deg) translateY(-1px);
+  }
+  50% {
+    transform: skewX(0deg) translateY(0);
+  }
+  75% {
+    transform: skewX(-0.5deg) translateY(-1px);
+  }
+}
+
+/* Add clouds to the sky */
+.sky-layer::before {
+  content: '☁️';
+  position: absolute;
+  top: 10%;
+  left: 10%;
+  font-size: 40px;
+  opacity: 0.6;
+  animation: cloudFloat1 30s linear infinite;
+}
+
+.sky-layer::after {
+  content: '☁️';
+  position: absolute;
+  top: 25%;
+  right: 20%;
+  font-size: 50px;
+  opacity: 0.5;
+  animation: cloudFloat2 40s linear infinite;
+}
+
+@keyframes cloudFloat1 {
+  0% {
+    transform: translateX(-100px);
+  }
+  100% {
+    transform: translateX(calc(100vw + 100px));
+  }
+}
+
+@keyframes cloudFloat2 {
+  0% {
+    transform: translateX(calc(100vw + 100px));
+  }
+  100% {
+    transform: translateX(-100px);
+  }
+}
+
+.ground-content {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.empty-state {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.88) 100%);
+  backdrop-filter: blur(40px) saturate(180%);
+  padding: 56px 72px;
+  border-radius: 24px;
+  box-shadow: 0 20px 60px rgba(236, 72, 153, 0.12), 0 0 0 1px rgba(236, 72, 153, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  max-width: 520px;
+  animation: floatGentle 4s ease-in-out infinite;
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translate(-50%, -50%) translateY(0);
+  }
+  50% {
+    transform: translate(-50%, -50%) translateY(-8px);
+  }
+}
+
+.empty-emoji {
+  font-size: 64px;
+  margin-bottom: 24px;
+  filter: drop-shadow(0 4px 12px rgba(236, 72, 153, 0.15));
+  animation: emojiFloat 3s ease-in-out infinite;
+}
+
+@keyframes emojiFloat {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-6px) scale(1.05);
+  }
+}
+
+.empty-state h2 {
+  margin: 0 0 14px 0;
+  font-size: 26px;
+  font-family: 'Playfair Display', serif;
+  background: linear-gradient(135deg, #ec4899 0%, #f97316 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 700;
+  letter-spacing: -0.6px;
+}
+
+.empty-state p {
+  margin: 0;
+  font-size: 15px;
+  color: #6b7280;
+  line-height: 1.7;
+  font-weight: 500;
+}
+
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* Sky layer - clean, no pseudo-elements interfering with clouds */
+.sky-layer {
+  position: relative;
+  overflow: visible;
+  z-index: 0;
+}
+
+/* Individual cloud elements */
+.cloud {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(1.5px);
+}
+
+.cloud-1 {
+  top: 8%;
+  left: 5%;
+  width: 120px;
+  height: 45px;
+  background: radial-gradient(ellipse at 35% 40%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.7));
+  opacity: 0.85;
+  box-shadow: 
+    -40px 8px 22px 0px rgba(255, 255, 255, 0.82),
+    40px 5px 28px 5px rgba(255, 255, 255, 0.78),
+    0 -8px 14px -5px rgba(255, 255, 255, 0.9);
+  animation: cloudDrift1 90s linear infinite;
+}
+
+.cloud-2 {
+  top: 15%;
+  right: 8%;
+  width: 160px;
+  height: 55px;
+  background: radial-gradient(ellipse at 40% 35%, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.68));
+  opacity: 0.8;
+  box-shadow: 
+    -52px 10px 26px 2px rgba(255, 255, 255, 0.76),
+    50px 8px 30px 8px rgba(255, 255, 255, 0.72),
+    0 -10px 16px -6px rgba(255, 255, 255, 0.88);
+  animation: cloudDrift2 110s linear infinite reverse;
+}
+
+.cloud-3 {
+  top: 25%;
+  left: 35%;
+  width: 100px;
+  height: 38px;
+  background: radial-gradient(ellipse at 30% 38%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.65));
+  opacity: 0.75;
+  box-shadow: 
+    -35px 6px 20px 0px rgba(255, 255, 255, 0.78),
+    38px 5px 24px 5px rgba(255, 255, 255, 0.7),
+    0 -8px 12px -5px rgba(255, 255, 255, 0.85);
+  animation: cloudDrift3 95s linear infinite;
+}
+
+.cloud-4 {
+  top: 35%;
+  left: 15%;
+  width: 130px;
+  height: 48px;
+  background: radial-gradient(ellipse at 38% 42%, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.62));
+  opacity: 0.72;
+  box-shadow: 
+    -42px 7px 24px 1px rgba(255, 255, 255, 0.75),
+    44px 6px 27px 6px rgba(255, 255, 255, 0.68),
+    0 -9px 14px -5px rgba(255, 255, 255, 0.82);
+  animation: cloudDrift4 105s linear infinite;
+}
+
+.cloud-5 {
+  top: 42%;
+  right: 25%;
+  width: 110px;
+  height: 42px;
+  background: radial-gradient(ellipse at 33% 40%, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.6));
+  opacity: 0.7;
+  box-shadow: 
+    -38px 6px 22px 0px rgba(255, 255, 255, 0.72),
+    40px 5px 25px 5px rgba(255, 255, 255, 0.66),
+    0 -8px 13px -5px rgba(255, 255, 255, 0.8);
+  animation: cloudDrift5 100s linear infinite reverse;
+}
+
+.cloud-6 {
+  top: 20%;
+  left: 60%;
+  width: 90px;
+  height: 35px;
+  background: radial-gradient(ellipse at 32% 38%, rgba(255, 255, 255, 0.84), rgba(255, 255, 255, 0.58));
+  opacity: 0.68;
+  box-shadow: 
+    -32px 5px 18px 0px rgba(255, 255, 255, 0.7),
+    35px 4px 22px 4px rgba(255, 255, 255, 0.64),
+    0 -7px 12px -5px rgba(255, 255, 255, 0.78);
+  animation: cloudDrift6 85s linear infinite;
+}
+
+/* Cloud animations */
+@keyframes cloudDrift1 {
+  0% {
+    transform: translateX(0) translateY(0);
+  }
+  50% {
+    transform: translateX(35px) translateY(-10px);
+  }
+  100% {
+    transform: translateX(0) translateY(0);
+  }
+}
+
+@keyframes cloudDrift2 {
+  0% {
+    transform: translateX(0) translateY(0);
+  }
+  50% {
+    transform: translateX(-30px) translateY(12px);
+  }
+  100% {
+    transform: translateX(0) translateY(0);
+  }
+}
+
+@keyframes cloudDrift3 {
+  0% {
+    transform: translateX(0) translateY(0);
+  }
+  50% {
+    transform: translateX(25px) translateY(-8px);
+  }
+  100% {
+    transform: translateX(0) translateY(0);
+  }
+}
+
+@keyframes cloudDrift4 {
+  0% {
+    transform: translateX(0) translateY(0);
+  }
+  50% {
+    transform: translateX(28px) translateY(10px);
+  }
+  100% {
+    transform: translateX(0) translateY(0);
+  }
+}
+
+@keyframes cloudDrift5 {
+  0% {
+    transform: translateX(0) translateY(0);
+  }
+  50% {
+    transform: translateX(-32px) translateY(-12px);
+  }
+  100% {
+    transform: translateX(0) translateY(0);
+  }
+}
+
+@keyframes cloudDrift6 {
+  0% {
+    transform: translateX(0) translateY(0);
+  }
+  50% {
+    transform: translateX(22px) translateY(8px);
+  }
+  100% {
+    transform: translateX(0) translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .empty-state {
+    padding: 32px 40px;
+    max-width: 90%;
+  }
+
+  .empty-emoji {
+    font-size: 60px;
+  }
+
+  .empty-state h2 {
+    font-size: 22px;
+  }
+
+  .empty-state p {
+    font-size: 14px;
+  }
+
+  .sky-layer::before,
+  .sky-layer::after {
+    font-size: 30px;
+  }
+
+  .ground-container::before,
+  .ground-container::after {
+    font-size: 18px;
+  }
+}
+
