@@ -1,0 +1,21 @@
+.bottomBar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+      background: black;
+    color: white;
+    font-size: 22px;
+    font-family: system-ui;
+}
+.tabBar{
+    display: flex;
+    justify-content: space-around;
+}
+
+.message-text-box-section{
+    position: fixed;
+    bottom: 120px;
+    width: 100%;
+}
+
