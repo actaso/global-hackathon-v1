@@ -1,0 +1,9 @@
+.message-container {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column; 
+  width: 70vw;
+  justify-content: flex-start;     
+  padding: 10px;
+  gap: 10px; 
+}

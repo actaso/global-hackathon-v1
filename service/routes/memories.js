@@ -20,7 +20,8 @@ Return ONLY a JSON object with these fields:
   "location": "place mentioned or 'unknown'",
   "emotion": "primary emotion (happy/sad/nostalgic/etc)",
   "tags": ["relevant tags"],
-  "summary": "2-3 sentence summary as if written by the user"
+  "summary": "2-3 sentence summary as if written by the user",
+  "wilSave": true/false (if user indicated they want to save this memory)
 }`;
 
   try {
@@ -61,7 +62,7 @@ Keep it under 15 words and conversational.`;
 
 router.post("/message", async (req, res) => {
   try {
-    const { userId, message } = req.body;
+    const { userId, message, isUser } = req.body;
     
     if (!userId || !message) {
       return res.status(400).json({ 

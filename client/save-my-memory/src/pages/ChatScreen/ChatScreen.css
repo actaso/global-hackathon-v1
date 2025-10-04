@@ -23,8 +23,12 @@
   margin-top: 40px;
   display: flex;
   width: 70vw;
-  justify-content: center;     
+  justify-content: start;     
   padding: 10px;
   
 }
 
+.chat-screen{
+    display: flex;
+    justify-content: center;
+}
