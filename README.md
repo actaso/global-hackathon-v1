@@ -113,7 +113,3 @@ Design sensibility, user experience, aesthetic choices. Is it intuitive? Does it
 - **Discord**: [Join](https://discord.gg/9KbH3f5M2a)
 - **Instagram**: [@acta.so](https://instagram.com/acta.so)
 - **Web**: [acta.so/hackathon](https://www.acta.so/hackathon)
-
----
-
-**Good luck! 🎉**
