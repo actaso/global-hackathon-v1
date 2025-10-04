@@ -27,10 +27,10 @@ export function MessageInput() {
     
     setInput("");
     sendMessage(message).then((response) => {
-        console.log("Bot Response:", response);
+        console.log("Bot Response:", response,response?.reply );
         const botMessage: userMessage = {
             userId: "bot-123",
-            message: response.BotResponse.reply,
+            message: response?.reply || "I am sorry, I didn't understand that.",
             isUser: false,};
         addMessage(botMessage);
     }).catch((error) => {

@@ -7,7 +7,10 @@ const genAI = new GoogleGenerativeAI("AIzaSyCdRyeJ8ITcGdIRGtabfoROcjI2o9oiTSw");
 const memoryStore = {};
 
 const extractMemoryData = async (conversation) => {
-  const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash-exp" });
+  const model = genAI.getGenerativeModel(
+    // { model: "gemini-2.0-flash-exp" }
+    { model: "gemini-1.5-flash" }
+);
   
   const extractionPrompt = `Extract structured data from this conversation:
 ${conversation}
@@ -37,7 +40,10 @@ Return ONLY a JSON object with these fields:
 };
 
 const generateFollowUp = async (conversation, extractedData) => {
-  const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash-exp" });
+  const model = genAI.getGenerativeModel(
+    // { model: "gemini-2.0-flash-exp" }
+    { model: "gemini-1.5-flash" }
+);
   
   const missingInfo = [];
   if (extractedData.date === 'unknown') missingInfo.push('date/time period');
