@@ -1,0 +1,9 @@
+opencv-python>=4.8.0
+numpy>=1.26.0
+ultralytics>=8.0.0
+easyocr>=1.7.0
+torch>=2.1.0
+Pillow>=10.0.0
+flask>=3.0.0
+flask-cors>=4.0.0
+
