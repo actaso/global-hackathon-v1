@@ -115,13 +115,21 @@ export function getRewards(): Reward[] {
       available: 89,
       icon: '🎁',
     },
+    {
+      id: 'fuel',
+      type: 'fuel',
+      name: 'Fuel Discount',
+      pointsRequired: 150,
+      available: 67,
+      icon: '⛽',
+    },
   ];
 }
 
 // Generate recent winners
 export function generateRecentWinners(count: number = 5): Winner[] {
   const winners: Winner[] = [];
-  const rewards = ['Movie Passes', 'Concert Tickets', 'Gift Cards'];
+  const rewards = ['Movie Passes', 'Concert Tickets', 'Gift Cards', 'Fuel Discount'];
   
   for (let i = 0; i < count; i++) {
     winners.push({

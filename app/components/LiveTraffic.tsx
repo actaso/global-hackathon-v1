@@ -1,17 +1,33 @@
 'use client';
 
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { Camera, AlertTriangle, Car, CheckCircle } from 'lucide-react';
 
 export default function LiveTraffic() {
   const [cameraLocation] = useState('City-Intersection-07');
   const [lastSync] = useState('Live');
-  const [safeEvents] = useState(847);
-  const [vehicles] = useState(3);
-  const [warnings] = useState(23);
+  const [safeEvents, setSafeEvents] = useState(102);
+  const [vehicles, setVehicles] = useState(12);
+  const [warnings, setWarnings] = useState(23);
   
   const videoRef = useRef<HTMLVideoElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    // Update numbers randomly every 2-5 seconds
+    const interval = setInterval(() => {
+      // Randomly increase safe events by 1-10
+      setSafeEvents(prev => prev + Math.floor(Math.random() * 10) + 1);
+      
+      // Randomly increase vehicles by 1-3
+      setVehicles(prev => prev + Math.floor(Math.random() * 3) + 1);
+      
+      // Randomly increase warnings by 0-2
+      setWarnings(prev => prev + Math.floor(Math.random() * 3));
+    }, Math.random() * 3000 + 2000); // Random interval between 2-5 seconds
+
+    return () => clearInterval(interval);
+  }, []);
 
   return (
     <div className="bg-white/40 rounded-2xl overflow-hidden shadow-sm border border-slate-200/40">

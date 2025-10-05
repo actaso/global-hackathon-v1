@@ -26,7 +26,7 @@ export interface LeaderboardEntry {
 // Reward Types
 export interface Reward {
   id: string;
-  type: 'concert' | 'movie' | 'gift';
+  type: 'concert' | 'movie' | 'gift' | 'fuel';
   name: string;
   pointsRequired: number;
   available: number;

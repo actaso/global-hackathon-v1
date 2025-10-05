@@ -8,21 +8,24 @@ export default function RewardCycle() {
     days: 3,
     hours: 12,
     minutes: 45,
+    seconds: 30,
   });
 
   useEffect(() => {
     const interval = setInterval(() => {
       setTimeRemaining((prev) => {
-        if (prev.minutes > 0) {
-          return { ...prev, minutes: prev.minutes - 1 };
+        if (prev.seconds > 0) {
+          return { ...prev, seconds: prev.seconds - 1 };
+        } else if (prev.minutes > 0) {
+          return { ...prev, minutes: prev.minutes - 1, seconds: 59 };
         } else if (prev.hours > 0) {
-          return { ...prev, hours: prev.hours - 1, minutes: 59 };
+          return { ...prev, hours: prev.hours - 1, minutes: 59, seconds: 59 };
         } else if (prev.days > 0) {
-          return { ...prev, days: prev.days - 1, hours: 23, minutes: 59 };
+          return { ...prev, days: prev.days - 1, hours: 23, minutes: 59, seconds: 59 };
         }
         return prev;
       });
-    }, 60000); // Update every minute
+    }, 1000); // Update every second
 
     return () => clearInterval(interval);
   }, []);
@@ -59,6 +62,11 @@ export default function RewardCycle() {
             <div className="text-center px-5 py-3 bg-white/50 rounded-xl border border-slate-200/40 shadow-sm">
               <div className="text-3xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">{timeRemaining.minutes}</div>
               <div className="text-xs text-slate-600 mt-1 font-bold">Minutes</div>
+            </div>
+            <div className="text-slate-400 text-2xl font-bold">:</div>
+            <div className="text-center px-5 py-3 bg-white/50 rounded-xl border border-slate-200/40 shadow-sm">
+              <div className="text-3xl font-bold bg-gradient-to-r from-pink-600 to-rose-600 bg-clip-text text-transparent">{String(timeRemaining.seconds).padStart(2, '0')}</div>
+              <div className="text-xs text-slate-600 mt-1 font-bold">Seconds</div>
             </div>
           </div>
 

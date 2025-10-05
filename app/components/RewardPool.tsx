@@ -1,6 +1,6 @@
 'use client';
 
-import { Gift, Ticket, Film } from 'lucide-react';
+import { Gift, Ticket, Film, Fuel } from 'lucide-react';
 
 interface RewardPoolProps {
   compact?: boolean;
@@ -12,6 +12,7 @@ export default function RewardPool({ compact = false }: RewardPoolProps) {
     { icon: Ticket, label: 'Concert Tickets', color: 'text-slate-700', bgColor: 'bg-slate-100' },
     { icon: Film, label: 'Movie Passes', color: 'text-slate-700', bgColor: 'bg-slate-100' },
     { icon: Gift, label: 'Gift Cards', color: 'text-slate-700', bgColor: 'bg-slate-100' },
+    { icon: Fuel, label: 'Fuel Discount', color: 'text-slate-700', bgColor: 'bg-slate-100' },
   ];
 
   if (compact) {
