@@ -1,0 +1,13 @@
+services:
+- type: web
+  name: traffic-monitoring-frontend
+  env: node
+  region: oregon
+  plan: free
+  buildCommand: npm install && npm run build
+  startCommand: npm run start
+  envVars:
+  - key: NODE_ENV
+    value: production
+  - key: MONGODB_URI
+    sync: false
