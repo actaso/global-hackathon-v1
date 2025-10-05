@@ -1,0 +1,33 @@
+.memory-screen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.navigation-section {
+  width: 100%;
+}
+
+.card-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  /* padding: ; */
+  justify-content: center;
+  align-items: center;
+  /* max-width: 1200px; */
+  margin: 100px 100px;
+  /* width: 100%; */
+}
+
+
+
+/* .card-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2px;
+  padding: 4px;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+} */

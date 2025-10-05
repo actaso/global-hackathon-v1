@@ -2,14 +2,14 @@ import express from "express";
 import { GoogleGenerativeAI } from "@google/generative-ai";
 
 const router = express.Router();
-const genAI = new GoogleGenerativeAI("AIzaSyCdRyeJ8ITcGdIRGtabfoROcjI2o9oiTSw");
+const genAI = new GoogleGenerativeAI("AIzaSyAt7GWqhKN3kryp6FiS-5MMGKFiFY_hyss");
 
 const memoryStore = {};
 
 const extractMemoryData = async (conversation) => {
   const model = genAI.getGenerativeModel(
-    // { model: "gemini-2.0-flash-exp" }
-    { model: "gemini-1.5-flash" }
+    { model: "gemini-2.0-flash-exp" }
+    // { model: "gemini-1.5-flash" }
 );
   
   const extractionPrompt = `Extract structured data from this conversation:
@@ -41,8 +41,8 @@ Return ONLY a JSON object with these fields:
 
 const generateFollowUp = async (conversation, extractedData) => {
   const model = genAI.getGenerativeModel(
-    // { model: "gemini-2.0-flash-exp" }
-    { model: "gemini-1.5-flash" }
+    { model: "gemini-2.0-flash-exp" }
+    // { model: "gemini-1.5-flash" }
 );
   
   const missingInfo = [];
