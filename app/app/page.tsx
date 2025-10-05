@@ -34,7 +34,7 @@ export default function Home() {
         </div>
       </nav>
 
-      {/* Hero Section */}
+        {/* Hero Section */}
       <section className="relative pt-32 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
         {/* Animated Background Elements */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -596,7 +596,7 @@ export default function Home() {
                 <li><a href="#" className="text-slate-600 hover:text-slate-900 text-sm">Contact</a></li>
               </ul>
             </div>
-            <div>
+          <div>
               <h4 className="text-slate-900 font-semibold mb-4">Legal</h4>
               <ul className="space-y-2">
                 <li><a href="#" className="text-slate-600 hover:text-slate-900 text-sm">Privacy Policy</a></li>
