@@ -152,3 +152,51 @@ export function calculateRewardPool(finesCollected: number, rewardsPaid: number)
   return finesCollected - rewardsPaid;
 }
 
+// Generate mock statistics
+export function generateStatistics() {
+  const stats = getCommunityStats();
+  return {
+    _id: 'overall',
+    totalEvents: 15234,
+    safeEvents: 12847,
+    unsafeEvents: 2387,
+    totalFines: stats.finesCollected,
+    totalRewards: stats.rewardsPaid,
+    averageSpeed: stats.averageSpeedNow,
+    speedLimit: 70,
+    activeVehicles: stats.activeDrivers,
+    lastUpdated: new Date(),
+  };
+}
+
+// Generate mock vehicle data
+export function generateVehicleData(vehicleId: string) {
+  const safeEvents = Math.floor(Math.random() * 50) + 30;
+  const totalEvents = Math.floor(safeEvents / 0.85);
+  const unsafeEvents = totalEvents - safeEvents;
+  
+  return {
+    vehicleId,
+    safeEvents,
+    unsafeEvents,
+    totalEvents,
+    points: safeEvents * 10,
+    fines: unsafeEvents * 80,
+    safetyRate: (safeEvents / totalEvents) * 100,
+    rank: Math.floor(Math.random() * 100) + 1,
+    lastSeen: new Date(),
+  };
+}
+
+// Generate mock events for a vehicle
+export function generateVehicleEvents(vehicleId: string, count: number = 10) {
+  const events = [];
+  for (let i = 0; i < count; i++) {
+    const event = generateTrafficEvent();
+    event.vehicleId = vehicleId;
+    event.timestamp = new Date(Date.now() - i * 60 * 60 * 1000); // hourly events
+    events.push(event);
+  }
+  return events;
+}
+

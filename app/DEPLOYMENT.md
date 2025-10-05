@@ -69,9 +69,14 @@ A `render.yaml` file has been created in your app directory.
 
 ## Important Notes
 
-### MongoDB Connection
+### MongoDB Connection (Optional)
 
-Your app requires a MongoDB connection. To get one:
+Your app can work with or without MongoDB:
+
+- **With MongoDB**: Connect to a real database for production data
+- **Without MongoDB**: The app automatically uses mock data for demo/testing
+
+To connect MongoDB:
 
 1. **MongoDB Atlas (Recommended)**
    - Create free account at [MongoDB Atlas](https://www.mongodb.com/cloud/atlas)

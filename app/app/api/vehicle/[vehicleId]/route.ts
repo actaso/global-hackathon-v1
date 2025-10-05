@@ -1,14 +1,27 @@
 import { NextResponse } from 'next/server';
 import { getDatabase } from '@/lib/mongodb';
+import { generateVehicleData, generateVehicleEvents } from '@/utils/mockData';
 
 export async function GET(
   request: Request,
-  { params }: { params: { vehicleId: string } }
+  { params }: { params: Promise<{ vehicleId: string }> }
 ) {
   try {
-    const vehicleId = params.vehicleId;
+    const { vehicleId } = await params;
 
     const db = await getDatabase();
+
+    // If no database, use mock data
+    if (!db) {
+      console.log('Using mock data for vehicle:', vehicleId);
+      const vehicleStats = generateVehicleData(vehicleId);
+      const events = generateVehicleEvents(vehicleId, 20);
+      
+      return NextResponse.json({
+        ...vehicleStats,
+        events,
+      });
+    }
 
     // Get vehicle stats
     const vehicleStats = await db
@@ -16,10 +29,14 @@ export async function GET(
       .findOne({ vehicleId });
 
     if (!vehicleStats) {
-      return NextResponse.json(
-        { error: `No data found for vehicle ${vehicleId}` },
-        { status: 404 }
-      );
+      // Return mock data instead of 404
+      const mockVehicleStats = generateVehicleData(vehicleId);
+      const mockEvents = generateVehicleEvents(vehicleId, 20);
+      
+      return NextResponse.json({
+        ...mockVehicleStats,
+        events: mockEvents,
+      });
     }
 
     // Get vehicle events
