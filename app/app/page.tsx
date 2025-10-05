@@ -1,39 +1,9 @@
 'use client';
 
-import { useState } from 'react';
-import Header from '@/components/Header';
-import LiveTraffic from '@/components/LiveTraffic';
-import TabbedPanel from '@/components/TabbedPanel';
-import RewardCycle from '@/components/RewardCycle';
+import { useRouter } from 'next/navigation';
 
 export default function Home() {
-  const [showDashboard, setShowDashboard] = useState(false);
-
-  if (showDashboard) {
-    return (
-      <div className="min-h-screen bg-slate-50">
-        <Header />
-        
-        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          {/* Main Grid Layout */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
-            {/* Left Column - Live Traffic (spans 2 columns on large screens) */}
-            <div className="lg:col-span-2">
-              <LiveTraffic />
-            </div>
-
-            {/* Right Column - Tabbed Panel */}
-            <div>
-              <TabbedPanel />
-            </div>
-          </div>
-
-          {/* Bottom Section - Reward Cycle */}
-          <RewardCycle />
-        </main>
-      </div>
-    );
-  }
+  const router = useRouter();
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50">
@@ -54,7 +24,7 @@ export default function Home() {
               <a href="#how-it-works" className="text-slate-600 hover:text-slate-900 transition-colors text-sm font-medium">How It Works</a>
               <a href="#rewards" className="text-slate-600 hover:text-slate-900 transition-colors text-sm font-medium">Rewards</a>
               <button 
-                onClick={() => setShowDashboard(true)}
+                onClick={() => router.push('/dashboard')}
                 className="px-5 py-2 bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-lg text-sm font-medium hover:from-blue-600 hover:to-blue-700 transition-all shadow-md hover:shadow-lg"
               >
                 View Dashboard
@@ -111,7 +81,7 @@ export default function Home() {
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <button 
-                onClick={() => setShowDashboard(true)}
+                onClick={() => router.push('/dashboard')}
                 className="group px-8 py-4 bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-xl text-lg font-semibold hover:from-blue-600 hover:to-blue-700 transition-all shadow-lg hover:shadow-xl hover:scale-105 flex items-center gap-2"
               >
                 Explore Live Dashboard
@@ -334,47 +304,70 @@ export default function Home() {
                   step: '01',
                   title: 'AI Detection',
                   description: 'Cameras powered by YOLO detect and track vehicles in real-time',
-                  icon: '🎥'
+                  icon: (
+                    <svg className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                    </svg>
+                  ),
+                  gradient: 'from-blue-500 to-cyan-500'
                 },
                 {
                   step: '02',
                   title: 'Speed Analysis',
                   description: 'Algorithms calculate speed and identify safe vs. unsafe driving',
-                  icon: '📊'
+                  icon: (
+                    <svg className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                    </svg>
+                  ),
+                  gradient: 'from-purple-500 to-pink-500'
                 },
                 {
                   step: '03',
                   title: 'Smart Tracking',
                   description: 'License plates are recognized and linked to driver profiles',
-                  icon: '🔍'
+                  icon: (
+                    <svg className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                  ),
+                  gradient: 'from-indigo-500 to-purple-500'
                 },
                 {
                   step: '04',
                   title: 'Rewards',
                   description: 'Safe drivers earn points and climb the leaderboard',
-                  icon: '🏆'
+                  icon: (
+                    <svg className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+                    </svg>
+                  ),
+                  gradient: 'from-amber-500 to-orange-500'
                 }
               ].map((step, i) => (
                 <div key={i} className="relative group">
                   {/* Step Number Badge */}
                   <div className="relative mb-6 flex justify-center">
-                    <div className="w-20 h-20 bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center shadow-xl transform group-hover:scale-110 group-hover:rotate-6 transition-all duration-500 z-10">
+                    <div className={`w-20 h-20 bg-gradient-to-br ${step.gradient} rounded-2xl flex items-center justify-center shadow-xl transform group-hover:scale-110 group-hover:-rotate-3 transition-all duration-500 z-10`}>
                       <span className="text-white text-2xl font-bold">{step.step}</span>
                     </div>
                   </div>
 
                   {/* Card */}
-                  <div className="bg-white/80 backdrop-blur-sm border border-slate-200 rounded-3xl p-6 text-center hover:border-blue-300 hover:shadow-2xl transition-all duration-500 group-hover:scale-105 min-h-[280px] flex flex-col">
-                    <div className="text-5xl mb-4 animate-float" style={{ animationDelay: `${i * 0.2}s` }}>{step.icon}</div>
+                  <div className="bg-white border border-slate-200 rounded-3xl p-8 text-center hover:border-blue-300 hover:shadow-xl transition-all duration-500 group-hover:scale-105 min-h-[280px] flex flex-col">
+                    {/* Icon */}
+                    <div className={`inline-flex items-center justify-center w-16 h-16 mx-auto mb-6 rounded-xl bg-gradient-to-br ${step.gradient} text-white shadow-lg group-hover:shadow-xl transition-all duration-300`}>
+                      {step.icon}
+                    </div>
                     <h3 className="text-xl font-bold text-slate-900 mb-3 group-hover:text-blue-600 transition-colors">{step.title}</h3>
-                    <p className="text-slate-600 text-sm leading-relaxed flex-grow">{step.description}</p>
+                    <p className="text-slate-600 text-base leading-relaxed flex-grow">{step.description}</p>
                   </div>
 
                   {/* Connection Arrow (visible on large screens) */}
                   {i < 3 && (
-                    <div className="hidden md:block absolute top-32 -right-4 transform z-10">
-                      <svg className="w-8 h-8 text-purple-400/60" fill="currentColor" viewBox="0 0 20 20">
-                        <path fillRule="evenodd" d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z" clipRule="evenodd" />
+                    <div className="hidden lg:block absolute top-14 -right-8 transform z-10">
+                      <svg className="w-16 h-8 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 64 32">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2 16h60m0 0l-8-8m8 8l-8 8" />
                       </svg>
                     </div>
                   )}
@@ -389,8 +382,8 @@ export default function Home() {
       <section id="rewards" className="relative py-20 px-4 sm:px-6 lg:px-8 bg-slate-50 overflow-hidden">
         {/* Background decorations */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-yellow-200/30 to-transparent rounded-full blur-3xl"></div>
-          <div className="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr from-orange-200/30 to-transparent rounded-full blur-3xl"></div>
+          <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-amber-200/20 to-transparent rounded-full blur-3xl"></div>
+          <div className="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr from-orange-200/20 to-transparent rounded-full blur-3xl"></div>
         </div>
         
         <div className="max-w-7xl mx-auto relative">
@@ -412,8 +405,8 @@ export default function Home() {
                 tier: 'Bronze',
                 points: '0-1000',
                 rewards: ['10% fuel discount', 'Safety tips', 'Monthly newsletter'],
-                color: 'from-orange-500 to-orange-600',
-                bgGradient: 'from-orange-50 to-orange-100',
+                color: 'from-orange-400 to-orange-500',
+                bgGradient: 'from-orange-50/50 to-white',
                 icon: (
                   <svg className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
@@ -424,8 +417,8 @@ export default function Home() {
                 tier: 'Silver',
                 points: '1000-5000',
                 rewards: ['25% fuel discount', 'Insurance discount', 'Priority support', 'Bronze rewards'],
-                color: 'from-slate-400 to-slate-500',
-                bgGradient: 'from-slate-50 to-slate-100',
+                color: 'from-slate-500 to-slate-600',
+                bgGradient: 'from-slate-50/50 to-white',
                 featured: true,
                 icon: (
                   <svg className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -437,8 +430,8 @@ export default function Home() {
                 tier: 'Gold',
                 points: '5000+',
                 rewards: ['50% fuel discount', 'Free car wash', 'VIP events', 'All previous rewards'],
-                color: 'from-yellow-400 to-yellow-500',
-                bgGradient: 'from-yellow-50 to-yellow-100',
+                color: 'from-amber-400 to-amber-500',
+                bgGradient: 'from-amber-50/50 to-white',
                 icon: (
                   <svg className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
@@ -451,11 +444,11 @@ export default function Home() {
                 className={`group relative bg-gradient-to-br ${tier.bgGradient} backdrop-blur-sm border-2 ${tier.featured ? 'border-blue-400 scale-105 shadow-2xl' : 'border-transparent'} rounded-3xl p-8 hover:scale-105 hover:shadow-2xl transition-all duration-500 overflow-hidden`}
               >
                 {/* Gradient overlay on hover */}
-                <div className={`absolute inset-0 bg-gradient-to-br ${tier.color} opacity-0 group-hover:opacity-10 transition-opacity duration-500`}></div>
+                <div className={`absolute inset-0 bg-gradient-to-br ${tier.color} opacity-0 group-hover:opacity-5 transition-opacity duration-500`}></div>
                 
                 {/* Decorative circles */}
-                <div className={`absolute -top-12 -right-12 w-32 h-32 bg-gradient-to-br ${tier.color} opacity-10 rounded-full blur-2xl`}></div>
-                <div className={`absolute -bottom-12 -left-12 w-32 h-32 bg-gradient-to-tr ${tier.color} opacity-10 rounded-full blur-2xl`}></div>
+                <div className={`absolute -top-12 -right-12 w-32 h-32 bg-gradient-to-br ${tier.color} opacity-5 rounded-full blur-3xl`}></div>
+                <div className={`absolute -bottom-12 -left-12 w-32 h-32 bg-gradient-to-tr ${tier.color} opacity-5 rounded-full blur-3xl`}></div>
                 
                 {tier.featured && (
                   <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 z-10">
@@ -517,7 +510,7 @@ export default function Home() {
 
           <div className="text-center">
             <button 
-              onClick={() => setShowDashboard(true)}
+              onClick={() => router.push('/dashboard')}
               className="px-8 py-4 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-xl text-lg font-semibold hover:from-blue-600 hover:to-purple-700 transition-all shadow-lg hover:shadow-xl hover:scale-105"
             >
               Start Earning Today
@@ -554,7 +547,7 @@ export default function Home() {
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <button 
-                  onClick={() => setShowDashboard(true)}
+                  onClick={() => router.push('/dashboard')}
                   className="px-8 py-4 bg-white text-blue-600 rounded-xl text-lg font-semibold hover:bg-blue-50 transition-all shadow-lg hover:scale-105 hover:shadow-xl"
                 >
                   View Live Dashboard
