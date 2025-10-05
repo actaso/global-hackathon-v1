@@ -1,0 +1,41 @@
+# Output files
+output/
+*.json
+
+# YOLO models
+*.pt
+*.pth
+*.onnx
+
+# EasyOCR models
+.EasyOCR/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.venv
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Videos (except cars.mp4)
+*.mp4
+!cars.mp4
+
+# Logs
+*.log
+
