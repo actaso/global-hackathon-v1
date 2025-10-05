@@ -1,12 +1,14 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 interface LeaderboardEntry {
   rank: number;
-  vehicle: string;
+  vehicleId: string;
   points: number;
-  progress: number;
+  safeEvents?: number;
+  totalEvents?: number;
+  safetyRate?: number;
 }
 
 interface LeaderboardProps {
@@ -14,12 +16,38 @@ interface LeaderboardProps {
 }
 
 export default function Leaderboard({ compact = false }: LeaderboardProps) {
-  const [entries] = useState<LeaderboardEntry[]>([
-    { rank: 1, vehicle: 'Car • AB-1023', points: 1240, progress: 95 },
-    { rank: 2, vehicle: 'Car • LM-3341', points: 1080, progress: 82 },
-    { rank: 3, vehicle: 'Car • MP-5410', points: 920, progress: 70 },
-    { rank: 4, vehicle: 'Car • AS-8891', points: 880, progress: 67 },
-  ]);
+  const [entries, setEntries] = useState<LeaderboardEntry[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetchLeaderboard();
+  }, []);
+
+  const fetchLeaderboard = async () => {
+    try {
+      const response = await fetch('/api/leaderboard?limit=10');
+      if (response.ok) {
+        const data = await response.json();
+        setEntries(data);
+      }
+    } catch (error) {
+      console.error('Error fetching leaderboard:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  if (loading) {
+    return (
+      <div className="bg-white rounded-xl border border-slate-200/60 p-6">
+        <div className="animate-pulse space-y-4">
+          {[1, 2, 3, 4].map((i) => (
+            <div key={i} className="h-16 bg-slate-100 rounded-lg"></div>
+          ))}
+        </div>
+      </div>
+    );
+  }
 
   const getRankColor = (rank: number) => {
     if (rank === 1) return 'bg-gradient-to-br from-blue-600 to-blue-700 text-white border-blue-600';
@@ -54,13 +82,13 @@ export default function Leaderboard({ compact = false }: LeaderboardProps) {
 
               {/* Avatar */}
               <div className="w-9 h-9 rounded-lg bg-slate-300 flex items-center justify-center text-slate-700 font-medium text-xs shadow-sm">
-                {entry.vehicle.split('• ')[1].substring(0, 2)}
+                {entry.vehicleId.substring(0, 2)}
               </div>
 
               {/* Info */}
               <div className="flex-1 min-w-0">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="font-medium text-slate-900 text-sm truncate">{entry.vehicle}</span>
+                  <span className="font-medium text-slate-900 text-sm truncate">{entry.vehicleId}</span>
                   <span className="text-xs font-semibold text-slate-900 ml-2 bg-slate-200 px-2 py-0.5 rounded">{entry.points}</span>
                 </div>
                 {/* Progress Bar */}
@@ -69,7 +97,7 @@ export default function Leaderboard({ compact = false }: LeaderboardProps) {
                     className={`h-2 rounded-full transition-all duration-500 shadow-sm ${getProgressColor(
                       entry.rank
                     )}`}
-                    style={{ width: `${entry.progress}%` }}
+                    style={{ width: `${entry.safetyRate || 0}%` }}
                   ></div>
                 </div>
               </div>
@@ -108,13 +136,13 @@ export default function Leaderboard({ compact = false }: LeaderboardProps) {
 
               {/* Avatar */}
               <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white font-semibold text-sm">
-                {entry.vehicle.split('• ')[1].substring(0, 2)}
+                {entry.vehicleId.substring(0, 2)}
               </div>
 
               {/* Info */}
               <div className="flex-1">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="font-semibold text-gray-900">{entry.vehicle}</span>
+                  <span className="font-semibold text-gray-900">{entry.vehicleId}</span>
                   <span className="text-sm font-bold text-gray-900">{entry.points} pts</span>
                 </div>
                 {/* Progress Bar */}
@@ -123,7 +151,7 @@ export default function Leaderboard({ compact = false }: LeaderboardProps) {
                     className={`h-2 rounded-full transition-all duration-500 ${getProgressColor(
                       entry.rank
                     )}`}
-                    style={{ width: `${entry.progress}%` }}
+                    style={{ width: `${entry.safetyRate || 0}%` }}
                   ></div>
                 </div>
               </div>

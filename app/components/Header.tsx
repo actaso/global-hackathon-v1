@@ -32,10 +32,7 @@ export default function Header() {
               <Info className="w-4 h-4" />
               <span>How it works</span>
             </button>
-            <button className="flex items-center gap-2 px-5 py-2 bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-lg font-medium hover:from-blue-700 hover:to-blue-800 transition-all shadow-sm hover:shadow text-sm">
-              <Play className="w-4 h-4" />
-              <span>Start Session</span>
-            </button>
+     
           </div>
         </div>
       </div>
