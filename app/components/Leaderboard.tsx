@@ -25,7 +25,7 @@ export default function Leaderboard({ compact = false }: LeaderboardProps) {
 
   const fetchLeaderboard = async () => {
     try {
-      const response = await fetch('/api/leaderboard?limit=10');
+      const response = await fetch('/api/leaderboard?limit=8');
       if (response.ok) {
         const data = await response.json();
         setEntries(data);
@@ -69,7 +69,7 @@ export default function Leaderboard({ compact = false }: LeaderboardProps) {
           {entries.map((entry) => (
             <div
               key={entry.rank}
-              className="flex items-center gap-3 p-4 bg-slate-50/50 rounded-lg hover:bg-slate-100 transition-all border border-slate-200/60 hover:border-slate-300"
+              className="flex items-center gap-3 p-4 bg-white/40 rounded-lg transition-all border border-slate-200/40"
             >
               {/* Rank Badge */}
               <div
@@ -108,12 +108,12 @@ export default function Leaderboard({ compact = false }: LeaderboardProps) {
   }
 
   return (
-    <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+    <div className="bg-white/40 rounded-2xl border border-slate-200/40 shadow-sm overflow-hidden">
       {/* Header */}
-      <div className="bg-gray-50 px-6 py-4 border-b border-gray-200">
+      <div className="bg-white/30 px-6 py-4 border-b border-slate-200/40">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-gray-900">Leaderboard</h2>
-          <p className="text-sm text-gray-500">Top safe vehicles today</p>
+          <h2 className="text-lg font-semibold text-slate-900">Leaderboard</h2>
+          <p className="text-sm text-slate-600">Top safe vehicles today</p>
         </div>
       </div>
 
@@ -123,7 +123,7 @@ export default function Leaderboard({ compact = false }: LeaderboardProps) {
           {entries.map((entry) => (
             <div
               key={entry.rank}
-              className="flex items-center gap-4 p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors"
+              className="flex items-center gap-4 p-4 bg-white/40 rounded-xl transition-colors border border-slate-200/40"
             >
               {/* Rank Badge */}
               <div
@@ -142,11 +142,11 @@ export default function Leaderboard({ compact = false }: LeaderboardProps) {
               {/* Info */}
               <div className="flex-1">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="font-semibold text-gray-900">{entry.vehicleId}</span>
-                  <span className="text-sm font-bold text-gray-900">{entry.points} pts</span>
+                  <span className="font-semibold text-slate-900">{entry.vehicleId}</span>
+                  <span className="text-sm font-bold text-slate-900">{entry.points} pts</span>
                 </div>
                 {/* Progress Bar */}
-                <div className="w-full bg-gray-200 rounded-full h-2">
+                <div className="w-full bg-slate-200 rounded-full h-2">
                   <div
                     className={`h-2 rounded-full transition-all duration-500 ${getProgressColor(
                       entry.rank

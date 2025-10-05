@@ -18,24 +18,24 @@ export default function TabbedPanel() {
   ];
 
   return (
-    <div className="bg-white rounded-xl border border-slate-200/60 overflow-hidden shadow-sm">
+    <div className="bg-white/40 rounded-2xl overflow-hidden shadow-sm border border-slate-200/40">
       {/* Tabs Header */}
-      <div className="bg-gradient-to-r from-slate-50 to-white border-b border-slate-200/60">
+      <div className="bg-white/30 border-b border-slate-200/40">
         <div className="flex">
           {tabs.map((tab) => (
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`flex-1 flex items-center justify-center gap-2 px-4 py-3.5 font-medium text-xs transition-all relative ${
+              className={`flex-1 flex items-center justify-center gap-2 px-4 py-4 font-semibold text-xs transition-all relative ${
                 activeTab === tab.id
-                  ? 'text-slate-900 bg-white shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+                  ? 'text-slate-900 bg-white/50'
+                  : 'text-slate-600'
               }`}
             >
               <tab.icon className="w-4 h-4" />
               <span>{tab.label}</span>
               {activeTab === tab.id && (
-                <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-blue-600 to-blue-700"></div>
+                <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 rounded-t-full"></div>
               )}
             </button>
           ))}
@@ -43,11 +43,14 @@ export default function TabbedPanel() {
       </div>
 
       {/* Tab Content */}
-      <div className="min-h-[420px]">
+      <div className="relative min-h-[420px]">
         {activeTab === 'leaderboard' && (
           <div className="p-6">
             <div className="mb-4">
-              <p className="text-xs text-slate-600">Top safe vehicles today</p>
+              <p className="text-xs text-slate-600 font-semibold flex items-center gap-2">
+                <BarChart3 className="w-3.5 h-3.5 text-blue-600" />
+                Top safe vehicles today
+              </p>
             </div>
             <Leaderboard compact />
           </div>
@@ -55,7 +58,10 @@ export default function TabbedPanel() {
         {activeTab === 'rewards' && (
           <div className="p-6">
             <div className="mb-4">
-              <p className="text-xs text-slate-600">Accumulated from community fines</p>
+              <p className="text-xs text-slate-600 font-semibold flex items-center gap-2">
+                <DollarSign className="w-3.5 h-3.5 text-emerald-600" />
+                Accumulated from community fines
+              </p>
             </div>
             <RewardPool compact />
           </div>
@@ -63,7 +69,10 @@ export default function TabbedPanel() {
         {activeTab === 'winners' && (
           <div className="p-6">
             <div className="mb-4">
-              <p className="text-xs text-slate-600">Recent reward recipients</p>
+              <p className="text-xs text-slate-600 font-semibold flex items-center gap-2">
+                <Award className="w-3.5 h-3.5 text-amber-600" />
+                Recent reward recipients
+              </p>
             </div>
             <RecentWinners compact />
           </div>

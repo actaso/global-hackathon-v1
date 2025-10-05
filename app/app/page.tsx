@@ -221,13 +221,13 @@ export default function Home() {
             </div>
 
             {/* Video Preview Section */}
-            <div className={`max-w-3xl mx-auto w-full transform transition-all duration-1000 delay-300 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`}>
+            <div className={`max-w-2xl mx-auto w-full transform transition-all duration-1000 delay-300 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`}>
               <div className="relative group">
                 <div className="absolute -inset-3 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 rounded-2xl opacity-20 group-hover:opacity-30 blur-2xl transition-opacity duration-500"></div>
                 <div className="relative glass rounded-2xl p-2 shadow-xl">
                   <div className="relative aspect-video bg-gradient-to-br from-slate-900 to-slate-800 rounded-xl overflow-hidden">
                     <video className="w-full h-full object-cover" autoPlay loop muted playsInline>
-                      <source src="/cars.mp4" type="video/mp4" />
+                      <source src="/cars2.mp4" type="video/mp4" />
                     </video>
                     <div className="absolute top-3 left-3 flex items-center gap-2 px-2.5 py-1.5 bg-red-500/90 backdrop-blur-sm rounded-lg shadow-lg">
                       <div className="w-1.5 h-1.5 bg-white rounded-full animate-pulse"></div>

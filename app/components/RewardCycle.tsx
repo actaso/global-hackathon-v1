@@ -28,17 +28,17 @@ export default function RewardCycle() {
   }, []);
 
   return (
-    <div className="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 rounded-xl overflow-hidden border border-slate-700/50 shadow-lg">
+    <div className="bg-white/40 rounded-2xl overflow-hidden shadow-sm border border-slate-200/40">
       <div className="p-6">
         <div className="flex items-center justify-between">
           {/* Left Side */}
           <div className="flex items-center gap-4">
-            <div className="w-12 h-12 bg-blue-600/20 rounded-lg flex items-center justify-center flex-shrink-0 shadow-inner border border-blue-500/20">
-              <Clock className="w-5 h-5 text-blue-400" />
+            <div className="w-14 h-14 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg border border-white/20">
+              <Clock className="w-6 h-6 text-white" />
             </div>
             <div>
-              <h3 className="text-white font-semibold text-base mb-1.5">Reward Cycle Closes In</h3>
-              <p className="text-slate-400 text-xs">
+              <h3 className="text-slate-900 font-bold text-lg mb-1">Reward Cycle Closes In</h3>
+              <p className="text-slate-600 text-xs font-medium">
                 Sep 01 – Sep 30 • Winners announced next business day
               </p>
             </div>
@@ -46,41 +46,30 @@ export default function RewardCycle() {
 
           {/* Timer */}
           <div className="flex items-center gap-3">
-            <div className="text-center px-4 py-2 bg-slate-800/50 rounded-lg backdrop-blur-sm">
-              <div className="text-3xl font-semibold text-white">{timeRemaining.days}</div>
-              <div className="text-xs text-slate-400 mt-1 font-medium">Days</div>
+            <div className="text-center px-5 py-3 bg-white/50 rounded-xl border border-slate-200/40 shadow-sm">
+              <div className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">{timeRemaining.days}</div>
+              <div className="text-xs text-slate-600 mt-1 font-bold">Days</div>
             </div>
-            <div className="text-slate-600 text-xl">:</div>
-            <div className="text-center px-4 py-2 bg-slate-800/50 rounded-lg backdrop-blur-sm">
-              <div className="text-3xl font-semibold text-white">{timeRemaining.hours}</div>
-              <div className="text-xs text-slate-400 mt-1 font-medium">Hours</div>
+            <div className="text-slate-400 text-2xl font-bold">:</div>
+            <div className="text-center px-5 py-3 bg-white/50 rounded-xl border border-slate-200/40 shadow-sm">
+              <div className="text-3xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">{timeRemaining.hours}</div>
+              <div className="text-xs text-slate-600 mt-1 font-bold">Hours</div>
             </div>
-            <div className="text-slate-600 text-xl">:</div>
-            <div className="text-center px-4 py-2 bg-slate-800/50 rounded-lg backdrop-blur-sm">
-              <div className="text-3xl font-semibold text-white">{timeRemaining.minutes}</div>
-              <div className="text-xs text-slate-400 mt-1 font-medium">Minutes</div>
+            <div className="text-slate-400 text-2xl font-bold">:</div>
+            <div className="text-center px-5 py-3 bg-white/50 rounded-xl border border-slate-200/40 shadow-sm">
+              <div className="text-3xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">{timeRemaining.minutes}</div>
+              <div className="text-xs text-slate-600 mt-1 font-bold">Minutes</div>
             </div>
           </div>
 
-          {/* Action Buttons */}
-          <div className="flex gap-2">
-            <button className="flex items-center gap-2 px-4 py-2.5 bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 rounded-lg text-sm font-medium transition-all shadow-sm">
-              <Bell className="w-4 h-4" />
-              <span>Set Reminder</span>
-            </button>
-            <button className="flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-lg text-sm font-medium hover:from-blue-700 hover:to-blue-800 transition-all shadow-sm">
-              <BookOpen className="w-4 h-4" />
-              <span>View Rules</span>
-            </button>
-          </div>
         </div>
       </div>
 
       {/* Info Banner */}
-      <div className="bg-slate-800/60 backdrop-blur-sm px-6 py-3.5 border-t border-slate-700/50">
-        <p className="text-slate-400 text-xs flex items-center gap-2">
+      <div className="bg-blue-50/50 px-6 py-4 border-t border-slate-200/40">
+        <p className="text-slate-600 text-xs flex items-center gap-2 font-medium">
           <span className="text-base">💡</span>
-          Camera feed simulation shown. Connect your video stream to display live traffic monitoring.
+          <span>Camera feed simulation shown. Connect your video stream to display live traffic monitoring.</span>
         </p>
       </div>
     </div>
